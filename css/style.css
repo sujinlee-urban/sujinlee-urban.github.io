@@ -59,6 +59,61 @@ header.site .wrap {
 }
 .site-name:hover { color: var(--blue-soft); text-decoration: none; }
 
+/* 펜 드로잉 로고: 글자 외곽선이 그려진 뒤 채워짐 (js/logo.js가 .draw를 붙임) */
+.site-name { position: relative; display: inline-block; }
+
+/* 드로잉 중에만 나타나는 모눈 그리드 (제도용지).
+   셀 13.98px = 대문자 높이(27.96px)의 1/2 — 격자선이 캡라인·베이스라인과 일치.
+   inset은 셀의 정수배(세로 3칸, 가로 4칸)라 정렬이 유지됨. */
+.site-name::before {
+  content: '';
+  position: absolute;
+  inset: -41.94px -55.92px;
+  background-image:
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.98px),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.98px);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+}
+.site-name.draw::before { animation: logo-grid 2.4s ease forwards; }
+@keyframes logo-grid {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.site-name .logo-mark {
+  display: block;
+  width: 229px;
+  height: auto;
+  overflow: visible;
+}
+.logo-mark path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+.site-name.draw .logo-mark path {
+  fill-opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: logo-draw 0.7s ease forwards, logo-fill 0.5s ease forwards;
+  animation-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms + 0.5s);
+}
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+@keyframes logo-fill { to { fill-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-name.draw .logo-mark path {
+    animation: none;
+    fill-opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
 .site-tagline {
   font-family: var(--font-head);
   font-weight: 400;
@@ -176,7 +231,6 @@ h3 {
   height: 100%;
   object-fit: cover;
   display: block;
-  border: 1px solid var(--line);
 }
 
 .photo-placeholder {
@@ -238,7 +292,6 @@ ul.news .date {
 .pub-thumb {
   aspect-ratio: 4 / 3;
   background: #fff;
-  border: 1px solid var(--blue-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -286,7 +339,6 @@ a.tag:hover { background: var(--blue); color: #fff; text-decoration: none; }
 .card .thumb {
   aspect-ratio: 4 / 3;
   background: var(--blue-pale);
-  border: 1px solid var(--blue-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -341,6 +393,13 @@ footer.site {
 }
 footer.site .wrap { padding-top: 22px; padding-bottom: 28px; }
 footer.site .footer-name { display: none; } /* 푸터를 다시 키울 때 이 줄만 지우면 이름 줄이 돌아옴 */
+footer.site .footer-mark {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.55);
+}
 footer.site a { color: #fff; }
 footer.site a:hover { color: var(--blue-soft); }
 
