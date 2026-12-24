@@ -50,6 +50,27 @@
       badge.className = 'thumb-count';
       badge.textContent = list.length + ' images';
       t.appendChild(badge);
+
+      // 자동 순환: 새 그림이 위로 겹쳐 페이드인 (크로스페이드, 호버 중엔 정지)
+      list.forEach(function (src) { var p = new Image(); p.src = src; }); // 미리 불러오기
+      var top = first.cloneNode();
+      top.className = (first.className ? first.className + ' ' : '') + 'rot-top';
+      top.removeAttribute('alt');
+      t.insertBefore(top, badge);
+      var k = 0;
+      setInterval(function () {
+        if (t.matches(':hover') || overlay.classList.contains('on')) return;
+        k = (k + 1) % list.length;
+        top.src = list[k];
+        top.style.opacity = 1;                     // 위층 페이드인
+        setTimeout(function () {
+          first.src = list[k];                     // 아래층도 같은 그림으로
+          top.style.transition = 'none';
+          top.style.opacity = 0;                   // 같은 그림이라 안 보이게 즉시 리셋
+          void top.offsetWidth;
+          top.style.transition = '';
+        }, 600);
+      }, 3800 + Math.floor(Math.random() * 1600));
     }
     t.addEventListener('click', function () { open(list, 0); });
   });
