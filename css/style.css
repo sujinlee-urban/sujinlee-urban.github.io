@@ -51,10 +51,11 @@ header.site .wrap {
 .site-name {
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 1.55rem;
+  font-size: 2.35rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #fff;
+  line-height: 1.1;
 }
 .site-name:hover { color: var(--blue-soft); text-decoration: none; }
 
@@ -63,9 +64,10 @@ header.site .wrap {
   font-weight: 400;
   font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.33em;
   color: rgba(255, 255, 255, 0.75);
-  margin-top: 5px;
+  margin-top: 6px;
+  white-space: nowrap;
 }
 
 nav.site-nav a {
@@ -78,6 +80,19 @@ nav.site-nav a {
   color: rgba(255, 255, 255, 0.75);
 }
 nav.site-nav a:first-child { margin-left: 0; }
+nav.site-nav svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -2px;
+  margin-right: 6px;
+  transition: transform 0.2s ease;
+}
+nav.site-nav a:hover svg { transform: scale(1.25) translateY(-1px); }
 nav.site-nav a:hover { color: #fff; text-decoration: none; }
 nav.site-nav a.active {
   color: #fff;
@@ -118,18 +133,21 @@ h2 {
   letter-spacing: 0.16em;
   color: var(--navy);
   margin: 54px 0 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+  /* 파란 선: 제목 글자 폭만큼, 회색 선과 같은 높이에서 이어짐 */
+  width: fit-content;
+  border-bottom: 2px solid var(--blue);
   position: relative;
 }
 h2::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -1px;
-  width: 36px;
-  height: 2px;
-  background: var(--blue);
+  bottom: -2px;
+  height: 2px; /* 파란 선과 같은 두께·높이로 한 줄 */
+  background: var(--line);
+  width: calc(min(var(--maxw), 100vw) - 48px);
+  z-index: -1;
 }
 main .wrap > h2:first-child, main .wrap > section:first-child h2 { margin-top: 0; }
 
