@@ -380,8 +380,14 @@ a.tag:hover { background: var(--blue); color: #fff; text-decoration: none; }
   transition: transform 0.45s ease, opacity 0.25s ease;
 }
 .card:hover .thumb img { transform: scale(1.05); }
+.card .thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .card h3 { margin: 12px 0 4px; }
-.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.84rem; }
 
 /* ---------- footer ---------- */
 
@@ -407,57 +413,6 @@ footer.site a:hover { color: var(--blue-soft); }
 ul.worklist { list-style: none; padding: 0; margin: 16px 0 0; }
 ul.worklist li { margin-bottom: 10px; }
 ul.worklist .role { color: var(--muted); font-size: 0.92rem; }
-
-/* ---------- lightbox ---------- */
-
-.lb {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 10, 14, 0.92);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-.lb.on { display: flex; }
-.lb img {
-  max-width: 92vw;
-  max-height: 90vh;
-  background: #fff;
-  cursor: pointer;
-}
-.lb-close {
-  position: fixed;
-  top: 12px;
-  right: 24px;
-  color: #fff;
-  font-size: 2.2rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.lb-prev, .lb-next {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #fff;
-  font-size: 3rem;
-  line-height: 1;
-  padding: 0 20px;
-  cursor: pointer;
-  user-select: none;
-}
-.lb-prev { left: 4px; }
-.lb-next { right: 4px; }
-.lb-count {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #fff;
-  font-family: var(--font-head);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-}
 
 /* ---------- mobile ---------- */
 
