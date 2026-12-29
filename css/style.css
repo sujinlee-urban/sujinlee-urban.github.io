@@ -25,6 +25,9 @@ body {
   background: #fff;
   line-height: 1.7;
   font-size: 16.5px;
+  /* Archivo만 가변 폭 축이 있어 제목 글자가 semi-condensed(87.5%)로 좁아짐.
+     Source Serif 4·Noto Sans KR에는 폭 축이 없어 본문은 영향 없음. */
+  font-stretch: 87.5%;
 }
 
 ::selection { background: var(--blue-pale); }
@@ -63,15 +66,15 @@ header.site .wrap {
 .site-name { position: relative; display: inline-block; }
 
 /* 드로잉 중에만 나타나는 모눈 그리드 (제도용지).
-   셀 13.04px = 대문자 높이(26.08px, Archivo cap 686/6024×229px)의 1/2
+   셀 14.42px = 대문자 높이(28.84px, Archivo semi-condensed cap 686/5448×229px)의 1/2
    — 격자선이 캡라인·베이스라인과 일치. inset은 셀의 정수배(세로 3칸, 가로 4칸). */
 .site-name::before {
   content: '';
   position: absolute;
-  inset: -39.12px -52.16px;
+  inset: -43.26px -57.68px;
   background-image:
-    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.04px),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.04px);
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 14.42px),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 14.42px);
   -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
   mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
   opacity: 0;
@@ -94,7 +97,7 @@ header.site .wrap {
 .logo-mark path {
   fill: currentColor;
   stroke: currentColor;
-  stroke-width: 10;
+  stroke-width: 9;
   stroke-linejoin: round;
 }
 .site-name.draw .logo-mark path {
@@ -164,7 +167,7 @@ h1 {
   font-weight: 600;
   font-size: 2.3rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.045em;
   color: var(--blue);
   margin: 0 0 2px;
   line-height: 1.2;
