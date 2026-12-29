@@ -136,7 +136,11 @@ nav.site-nav a {
   letter-spacing: 0.1em;
   margin-left: 22px;
   color: rgba(255, 255, 255, 0.75);
-  white-space: nowrap; /* 아이콘과 글자가 따로 줄바꿈되지 않게 */
+  /* 아이콘과 글자를 한 덩어리로: 일부 모바일 브라우저는 nowrap이어도
+     svg와 텍스트 사이에서 줄을 바꾸므로 flex로 묶는다 */
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 nav.site-nav a:first-child { margin-left: 0; }
 nav.site-nav svg {
@@ -440,9 +444,9 @@ ul.worklist .role { color: var(--muted); font-size: 0.92rem; }
   .cv-row { grid-template-columns: 1fr; gap: 2px; margin-bottom: 14px; }
   .grid { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 110px 1fr; gap: 14px; }
-  /* 내비 4개가 폰 한 줄에 들어가도록 축소 (넘치면 항목 단위로만 줄바꿈) */
-  nav.site-nav { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 6px; }
-  nav.site-nav a { margin-left: 0; font-size: 0.72rem; }
-  nav.site-nav svg { width: 12px; height: 12px; margin-right: 4px; }
+  /* 내비 4개가 폰(360px) 한 줄에 들어가도록 축소 (넘치면 항목 단위로만 줄바꿈) */
+  nav.site-nav { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 6px; }
+  nav.site-nav a { margin-left: 0; font-size: 0.66rem; letter-spacing: 0.06em; }
+  nav.site-nav svg { width: 11px; height: 11px; margin-right: 3px; }
   h1 { font-size: 1.7rem; }
 }
