@@ -136,6 +136,7 @@ nav.site-nav a {
   letter-spacing: 0.1em;
   margin-left: 22px;
   color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap; /* 아이콘과 글자가 따로 줄바꿈되지 않게 */
 }
 nav.site-nav a:first-child { margin-left: 0; }
 nav.site-nav svg {
@@ -439,6 +440,9 @@ ul.worklist .role { color: var(--muted); font-size: 0.92rem; }
   .cv-row { grid-template-columns: 1fr; gap: 2px; margin-bottom: 14px; }
   .grid { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 110px 1fr; gap: 14px; }
-  nav.site-nav a { margin-left: 14px; }
+  /* 내비 4개가 폰 한 줄에 들어가도록 축소 (넘치면 항목 단위로만 줄바꿈) */
+  nav.site-nav { display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 6px; }
+  nav.site-nav a { margin-left: 0; font-size: 0.72rem; }
+  nav.site-nav svg { width: 12px; height: 12px; margin-right: 4px; }
   h1 { font-size: 1.7rem; }
 }
