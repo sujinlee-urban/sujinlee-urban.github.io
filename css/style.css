@@ -220,6 +220,20 @@ h3 {
 
 .lead { margin-top: 0; }
 
+/* about: research interests — 2단 리스트, 파란 대시 불릿 */
+.interests {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  columns: 2;
+  column-gap: 44px;
+}
+.interests li {
+  padding: 3px 0;
+  break-inside: avoid;
+}
+@media (max-width: 640px) { .interests { columns: 1; } }
+
 /* ---------- home hero ---------- */
 
 .hero {
