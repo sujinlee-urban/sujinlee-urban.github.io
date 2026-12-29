@@ -1,6 +1,6 @@
 /* Su Jin Lee — personal site.
-   Theme "Concept Blue": palette and type taken from the original Wix site
-   (Futura LT → Jost, DIN Next → Barlow, blue #0046FF / navy #001D4B). */
+   Theme "Concept Blue": palette taken from the original Wix site
+   (blue #0046FF / navy #001D4B). Type: Archivo (headings) + Source Serif 4 (body). */
 
 :root {
   --blue: #0046ff;        /* Wix color_18 — primary accent */
@@ -11,8 +11,8 @@
   --ink: #141414;
   --muted: #6e6e6e;
   --line: #e4e4e4;
-  --font-head: "Jost", "Noto Sans KR", sans-serif;
-  --font-body: "Barlow", "Noto Sans KR", -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Archivo", "Noto Sans KR", sans-serif;
+  --font-body: "Source Serif 4", "Noto Sans KR", Georgia, serif;
   --maxw: 880px;
 }
 
@@ -63,15 +63,15 @@ header.site .wrap {
 .site-name { position: relative; display: inline-block; }
 
 /* 드로잉 중에만 나타나는 모눈 그리드 (제도용지).
-   셀 13.98px = 대문자 높이(27.96px)의 1/2 — 격자선이 캡라인·베이스라인과 일치.
-   inset은 셀의 정수배(세로 3칸, 가로 4칸)라 정렬이 유지됨. */
+   셀 13.04px = 대문자 높이(26.08px, Archivo cap 686/6024×229px)의 1/2
+   — 격자선이 캡라인·베이스라인과 일치. inset은 셀의 정수배(세로 3칸, 가로 4칸). */
 .site-name::before {
   content: '';
   position: absolute;
-  inset: -41.94px -55.92px;
+  inset: -39.12px -52.16px;
   background-image:
-    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.98px),
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.98px);
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.04px),
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 0 1px, transparent 1px 13.04px);
   -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
   mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 75%);
   opacity: 0;
