@@ -1,11 +1,14 @@
 /* Su Jin Lee — personal site.
-   Theme "Concept Blue": palette taken from the original Wix site
-   (blue #0046FF / navy #001D4B). Type: Archivo (headings) + Source Serif 4 (body). */
+   Theme "Concept Blue": white page, blue #0046FF (header band, name, section headings,
+   heading underline, news dates, tag outlines), black for every other title and text.
+   The small accents go through --accent, so an accent colour can be tried by changing that one line.
+   Type: Archivo (headings) + Source Serif 4 (body). */
 
 :root {
   --blue: #0046ff;        /* Wix color_18 — primary accent */
   --blue-dark: #003a96;   /* Wix color_19 — hover */
-  --navy: #001d4b;        /* Wix color_20 — headings, footer */
+  --accent: var(--blue);  /* 강조색: 소제목 밑줄, News 날짜, 버튼 테두리. 주황 안은 #ff5a1f */
+  --on-accent: #fff;      /* 강조색으로 채운 면 위의 글자 (주황 안에서는 var(--ink)) */
   --blue-pale: #e5f0fe;   /* Wix color_16 — panels */
   --blue-soft: #c8e0fe;   /* Wix color_17 — borders on panels */
   --ink: #141414;
@@ -184,7 +187,7 @@ h1 {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: var(--navy);
+  color: var(--ink);
   margin: 0 0 22px;
 }
 
@@ -194,12 +197,12 @@ h2 {
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--navy);
+  color: var(--blue);
   margin: 54px 0 18px;
   padding-bottom: 9px;
-  /* 파란 선: 제목 글자 폭만큼, 회색 선과 같은 높이에서 이어짐 */
+  /* 강조 선: 제목 글자 폭만큼, 회색 선과 같은 높이에서 이어짐 */
   width: fit-content;
-  border-bottom: 2px solid var(--blue);
+  border-bottom: 2px solid var(--accent);
   position: relative;
 }
 h2::after {
@@ -207,7 +210,7 @@ h2::after {
   position: absolute;
   left: 0;
   bottom: -2px;
-  height: 2px; /* 파란 선과 같은 두께·높이로 한 줄 */
+  height: 2px; /* 강조 선과 같은 두께·높이로 한 줄 */
   background: var(--line);
   width: calc(min(var(--maxw), 100vw) - 48px);
   z-index: -1;
@@ -219,7 +222,7 @@ h3 {
   font-weight: 500;
   font-size: 1rem;
   letter-spacing: 0.04em;
-  color: var(--navy);
+  color: var(--ink);
   margin: 30px 0 12px;
 }
 
@@ -281,7 +284,7 @@ ul.news .date {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--blue);
+  color: var(--accent);
   margin-right: 12px;
   white-space: nowrap;
 }
@@ -341,13 +344,14 @@ ul.news .date {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   line-height: 1.7;
-  color: var(--blue);
-  border: 1px solid var(--blue);
+  color: var(--ink);
+  border: 1px solid var(--accent);
   padding: 0 8px;
   margin-right: 6px;
   margin-top: 7px;
 }
-a.tag:hover { background: var(--blue); color: #fff; text-decoration: none; }
+a.tag { transition: background 0.15s ease; }
+a.tag:hover { background: var(--accent); color: var(--on-accent); text-decoration: none; }
 
 /* ---------- projects ---------- */
 
@@ -374,7 +378,7 @@ a.tag:hover { background: var(--blue); color: #fff; text-decoration: none; }
   position: absolute;
   right: 7px;
   bottom: 7px;
-  background: rgba(0, 29, 75, 0.75);
+  background: rgba(20, 20, 20, 0.75);
   color: #fff;
   font-family: var(--font-head);
   font-size: 0.7rem;
